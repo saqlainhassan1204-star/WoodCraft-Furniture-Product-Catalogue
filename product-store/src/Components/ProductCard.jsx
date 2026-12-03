@@ -3,10 +3,11 @@ function ProductCard({ product }) {
   return (
     <div className="product-card">
       <div className="product-image">
-        <img
-          src={product.image}
-          alt={product.title}
-        />
+       <img
+  src={product.image}
+  alt={product.title}
+  className="product-img"
+/>
       </div>
 
       <div className="product-info">
@@ -23,5 +24,6 @@ function ProductCard({ product }) {
     </div>
   );
 }
+
 
 export default ProductCard;

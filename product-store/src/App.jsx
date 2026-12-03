@@ -1,64 +1,66 @@
-
 import { useState, useEffect } from "react";
+import productsData from "./data/Product.js";
 import ProductCard from "./Components/ProductCard";
 import "./App.css";
 
 function App() {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch(
-          "https://fakestoreapi.com/products"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data = await response.json();
-
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
+    setProducts(productsData);
   }, []);
 
-  if (loading) {
-    return <h2 className="message">Loading products...</h2>;
-  }
+  const categories = [
+    "All",
+    ...new Set(products.map((product) => product.category)),
+  ];
 
-  if (error) {
-    return <h2 className="message">Error: {error}</h2>;
-  }
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "All" || product.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
 
   return (
-    <div className="app">
-      <header className="navbar">
-        <h2>ShopEasy</h2>
-        <p>Discover Amazing Products</p>
-      </header>
+    <div className="container">
+      <h1>Our Products</h1>
 
-      <main className="container">
-        <h1>Our Products</h1>
+      <div className="filter-container">
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-        <div className="product-grid">
-          {products.slice(0, 10).map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          {categories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
           ))}
-        </div>
-      </main>
+        </select>
+      </div>
+
+      <div className="product-grid">
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))
+        ) : (
+          <p>No products found.</p>
+        )}
+      </div>
     </div>
   );
 }
