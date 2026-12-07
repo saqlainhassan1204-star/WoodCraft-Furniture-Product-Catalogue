@@ -1,4 +1,4 @@
-
+import { Link } from "react-router";
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -17,9 +17,11 @@ function ProductCard({ product }) {
           ${product.price}
         </p>
 
-        <button className="buy-btn">
-          View Product
-        </button>
+        
+         <Link to={`/product/${product.id}`} className="buy-btn">
+  View Product
+</Link>
+        
       </div>
     </div>
   );

@@ -376,3 +376,109 @@ body {
     display: none;
   }
 }
+/* ===== Paste this at the END of src/App.css ===== */
+
+/* Link used as a button (View Product, Continue shopping) */
+.buy-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Navbar links */
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-links a.active {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* Back link or button */
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Product details page */
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.details-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--image-bg);
+}
+
+.details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.details-category {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--image-bg);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.details-info h1 {
+  margin: 0 0 12px;
+}
+
+.details-price {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.details-btn {
+  max-width: 260px;
+}
+
+@media (max-width: 720px) {
+  .details {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
