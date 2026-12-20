@@ -8,6 +8,7 @@ import mouse from "../images/mouse.png";
 import sunglasses from "../images/sunglasses.png";
 import four from "../images/four.png";
 
+
 const products = [
   { id: 1, title: "Furniture", price: 45, category: "Electronics", image: three },
   { id: 2, title: "Furniture", price: 60, category: "Electronics", image: two},
