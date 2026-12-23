@@ -25,7 +25,8 @@ function ProductDetail() {
 
       <div className="details">
         <div className="details-image">
-          <img src={product.image} alt={product.title} />
+          <img src={product.image} alt={product.title}
+          loading="lazy" />
         </div>
 
         <div className="details-info">

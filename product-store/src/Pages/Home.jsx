@@ -2,6 +2,7 @@ import { useState } from "react";
 import products from "../data/Product.js";
 import ProductCard from "../Components/ProductCard";
 import { Link } from "react-router-dom";
+
 function Home() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -20,7 +21,7 @@ function Home() {
 
   return (
     <div className="container">
-      <h1>Our Products</h1>
+      
 <h1>Our Products</h1>
 
 <Link to="/wishlist" className="wishlist-link">

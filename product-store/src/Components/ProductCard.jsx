@@ -18,7 +18,14 @@ function ProductCard({ product }) {
       </button>
 
       <Link to={`/product/${product.id}`} className="card-link">
-        <img src={product.image} alt={product.title} />
+        <img
+  src={product.image}
+  alt={product.title}
+  loading="lazy"
+  decoding="async"
+  width="200"
+  height="200"
+/>
         <div className="card-info">
           <h3>{product.title}</h3>
           <p>${product.price}</p>

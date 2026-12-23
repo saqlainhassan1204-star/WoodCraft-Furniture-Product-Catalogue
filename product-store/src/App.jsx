@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
+import Home from "./Pages/Home";
 import ProductDetail from "./Pages/ProductDetails";
-import NotFound from "./pages/NotFound";
+import NotFound from "./Pages/NotFound";
 import Wishlist from "./Components/Wishlist";
 import "./App.css";
 
